@@ -1,21 +1,25 @@
 import Products from './Components/Products'
-
-let name = "Vica";
+import { useState } from 'react'
 
 function clickOnButton() {
     console.log("clicked");
 }
 
-function changeName(e) {
-    console.log(e.target.value);
-}
-
 function App() {
-  return (
+
+    let [name, setName] = useState("Hello World!");
+
+    function changeName(e) {
+        setName(e.target.value);
+    }
+
+    return (
       <>
           <Products tax="20"/>
 
           <button onClick={ clickOnButton }>{ name }</button>
+
+          <h3>My name is { name }</h3>
 
           <input type="text" onInput={ changeName } />
       </>
