@@ -1,10 +1,6 @@
 import React from "react";
 import { useState } from "react";
 
-interface ProductInterface {
-    [key: string]: number
-}
-
 function Products(props) {
 
     let [products, setProducts] = useState({
@@ -15,14 +11,16 @@ function Products(props) {
 
     return (
             <>
-                { Object.entries(products).map( ([phone, price]: [string, number]) => {
+                { Object.entries(products).map( ([phone, price]) => {
                     return <p key={ phone }>{ phone }, price: ${ price } with tax: { CalculateTax(price, props.tax) }</p>
                 }) }
+
+                <button onClick={ (e) => setProducts({}) }>Delete Products</button>
             </>
         )
 }
 
-function CalculateTax(price:number, tax:number):number {
+function CalculateTax(price, tax) {
     return price + (price * (tax / 100))
 }
 
