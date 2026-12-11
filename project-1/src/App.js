@@ -8,16 +8,7 @@ function clickOnButton() {
 function App() {
 
     let [name, setName] = useState("Hello World!");
-
-    function changeName(e) {
-        setName(e.target.value);
-    }
-
     let [taxValue, setTax] = useState(0);
-
-    function changeTax(e) {
-        setTax(e.target.value);
-    }
 
     return (
       <>
@@ -27,9 +18,9 @@ function App() {
 
           <h3>My name is { name }</h3>
 
-          <input type="text" onInput={ changeName } />
+          <input type="text" onInput={ (e) => setName(e.target.value) } />
 
-          <input type="text" placeholder="Enter a new tax" onInput={ changeTax } />
+          <input type="text" placeholder="Enter a new tax" onInput={ (e) => setTax(e.target.value) } />
       </>
   );
 }
