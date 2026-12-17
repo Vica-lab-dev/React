@@ -9,6 +9,26 @@ function Products(props) {
         'Samsung S23 Ultra': 1100
     });
 
+    let[newProductName, setNewProductName] = useState("");
+    let[newProductPrice, setNewProductPrice] = useState("");
+
+    function addProduct() {
+        if(newProductName === "") {
+            return;
+        }
+
+        if(newProductPrice === "") {
+            return;
+        }
+
+        let newProduct = {[ newProductName ]: parseInt(newProductPrice)};
+
+        setProducts( currentProducts => ({
+            ...currentProducts,
+            ...newProduct,
+        }) );
+    }
+
     return (
             <>
                 { Object.entries(products).map( ([phone, price]) => {
@@ -16,6 +36,12 @@ function Products(props) {
                 }) }
 
                 <button onClick={ (e) => setProducts({}) }>Delete Products</button>
+
+                <div>
+                    <input onInput={ (e) => setNewProductName(e.target.value)} type="text" placeholder="Enter a product name"/>
+                    <input onInput={ (e) => setNewProductPrice(e.target.value)} type="text" placeholder="Enter a product price"/>
+                    <button onClick={ addProduct }>Add new product</button>
+                </div>
             </>
         )
 }
