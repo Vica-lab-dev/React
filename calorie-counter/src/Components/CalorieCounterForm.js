@@ -1,12 +1,22 @@
 import {useState} from "react";
 
 function CalorieCounterForm() {
-    let [newCalories, setCalories] = useState(2000);
+    let [value, setValue] = useState({});
+    let [calorieGoal, setCalories] = useState(2000);
+    let [calorieCounter, setCalorieCounter] = useState("");
     const [newError, setError] = useState("");
     let [newMeal, setMeal] = useState("");
+    const [selectMeal, setSelectMeal] = useState("Breakfast");
+
+    const mealTypes =  [
+        "Breakfast",
+        "Lunch",
+        "Dinner",
+        "Snack",
+    ]
 
     function addMeal() {
-        if(newCalories <= 0) {
+        if(calorieCounter <= 0) {
             setError("Number of calories must be greater than 0");
             return;
         }
@@ -17,22 +27,35 @@ function CalorieCounterForm() {
         }
 
         setError("");
+
+        let addNewMeal = {[ newMeal] : calorieCounter};
+
+
+        setValue( value => ({
+            ...value,
+            ...addNewMeal,
+        }) );
+
+        setMeal("");
+        setCalories(2000);
+        setCalorieCounter("");
     }
 
     return(
         <>
             <div>
-                <input onInput={ (e) => setCalories(e.target.value)} type="text" placeholder="Enter a calorie goal"/>
+                <input onInput={ (e) => setCalories(e.target.value)} type="number" value={calorieGoal} placeholder="Enter a calorie goal"/>
 
-                <input onInput={ (e) => setMeal(e.target.value)} type="text" placeholder="Enter a meal name"/>
+                <input onInput={ (e) => setMeal(e.target.value)} type="text" value={newMeal} placeholder="Enter a meal name"/>
 
-                <input type="number" placeholder="Enter a meal calorie"/>
+                <input onInput={ (e) => setCalorieCounter(e.target.value)} type="number" value={calorieCounter} placeholder="Enter a meal calorie"/>
 
-                <select>
-                    <option value="breakfast">Breakfast</option>
-                    <option value="lunch">Lunch</option>
-                    <option value="dinner">Dinner</option>
-                    <option value="snack">Snack</option>
+                <select onChange={(e) => setSelectMeal(e.target.value)}>
+                    { mealTypes.map(( meal) =>  (
+                        <option key={ meal } value={ meal }>
+                            { meal }
+                        </option>
+                        ))}
                 </select>
 
                 <button onClick={ addMeal }>Result</button>
@@ -42,6 +65,15 @@ function CalorieCounterForm() {
                 {newError && <p style={{ color: "red" }}>{newError}</p>}
             </div>
 
+            <div>
+                {Object.entries(value).map(([meal, calories]) => {
+                    return(
+                            <p key={meal}>
+                                {meal} - {calories} calories
+                            </p>
+                    )
+                })}
+            </div>
         </>
     )
 }
