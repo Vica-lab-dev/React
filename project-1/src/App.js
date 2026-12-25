@@ -1,5 +1,6 @@
 import Products from './Components/Products'
 import { useState } from 'react'
+import "bootstrap/dist/css/bootstrap.min.css"
 
 function clickOnButton() {
     console.log("clicked");
