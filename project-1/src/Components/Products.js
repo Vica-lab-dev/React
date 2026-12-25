@@ -29,6 +29,10 @@ function Products(props) {
         }) );
     }
 
+    function search(e) {
+        console.log(e.currentTarget.value);
+    }
+
     return (
             <>
                 { Object.entries(products).map( ([phone, price]) => {
@@ -37,6 +41,10 @@ function Products(props) {
 
                 <button onClick={ (e) => setProducts({}) }>Delete Products</button>
 
+                <div>
+                    <input onInput={ search } type="text" placeholder="Enter a product name for searching"/>
+                </div>
+                
                 <div>
                     <input onInput={ (e) => setNewProductName(e.target.value)} type="text" placeholder="Enter a product name"/>
                     <input onInput={ (e) => setNewProductPrice(e.target.value)} type="text" placeholder="Enter a product price"/>
