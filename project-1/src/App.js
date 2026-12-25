@@ -14,7 +14,7 @@ function App() {
       <>
           <Products tax={taxValue}/>
 
-          <button onClick={ clickOnButton }>{ name }</button>
+          <button className="btn btn-primary" onClick={ clickOnButton }>{ name }</button>
 
           <h3>My name is { name }</h3>
 
