@@ -11,6 +11,7 @@ function Products(props) {
 
     let[newProductName, setNewProductName] = useState("");
     let[newProductPrice, setNewProductPrice] = useState("");
+    let [infoMessage, setInfoMessage] = useState();
 
     function addProduct() {
         if(newProductName === "") {
@@ -37,7 +38,10 @@ function Products(props) {
             let productName = productNames[product].toLowerCase();
 
             if(searchTerm === productName) {
-                console.log(productName);
+                setInfoMessage("Product found!");
+                break;
+            } else {
+                setInfoMessage("Product not found!")
             }
         }
     }
@@ -49,6 +53,10 @@ function Products(props) {
                 }) }
 
                 <button onClick={ (e) => setProducts({}) }>Delete Products</button>
+
+                <div>
+                    <p>{ infoMessage }</p>
+                </div>
 
                 <div>
                     <input onInput={ search } type="text" placeholder="Enter a product name for searching"/>
