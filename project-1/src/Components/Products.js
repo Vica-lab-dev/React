@@ -30,7 +30,16 @@ function Products(props) {
     }
 
     function search(e) {
-        console.log(e.currentTarget.value);
+        const searchTerm = e.currentTarget.value.toLowerCase();
+        const productNames = Object.keys(products);
+
+        for(let product in productNames) {
+            let productName = productNames[product].toLowerCase();
+
+            if(searchTerm === productName) {
+                console.log(productName);
+            }
+        }
     }
 
     return (
